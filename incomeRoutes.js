@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const authMiddleware = require('../middleware/authMiddleware');
+const incomeController = require('../controllers/incomeController');
+router.use(authMiddleware);
+router.post('/', incomeController.create);
+router.get('/', incomeController.getAll);
+router.put('/:id', incomeController.update);
+router.delete('/:id', incomeController.delete);
+module.exports = router;
